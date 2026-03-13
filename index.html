@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Page</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    // Apply theme synchronously before any content renders to prevent flash
+    (function () {
+      var theme = localStorage.getItem('theme_preference') || 'light';
+      document.documentElement.className = theme + '-theme';
+    })();
+  </script>
+</head>
+<body>
+  <div class="dashboard">
+
+    <!-- Greeting Widget -->
+    <header class="widget widget--greeting" id="greeting-widget">
+      <button class="btn--theme-icon" id="theme-toggle" aria-label="Toggle theme">🌙</button>
+      <p class="greeting__text" id="greeting-text">Good morning</p>
+      <h1 class="greeting__time" id="greeting-time">00:00:00</h1>
+      <p class="greeting__date" id="greeting-date">Monday, January 1 2025</p>
+    </header>
+
+    <!-- Main content grid -->
+    <main class="dashboard__main">
+
+      <!-- Focus Timer -->
+      <section class="widget widget--timer" id="timer-widget" aria-label="Focus Timer">
+        <h2 class="widget__title">Focus Timer</h2>
+        <div class="timer__display" id="timer-display">25:00</div>
+        <div class="timer__controls">
+          <button class="btn btn--primary" id="timer-start">Start</button>
+          <button class="btn" id="timer-stop">Stop</button>
+          <button class="btn" id="timer-reset">Reset</button>
+        </div>
+        <div class="timer__duration">
+          <label for="timer-duration-input">Duration (min)</label>
+          <input type="number" id="timer-duration-input" min="1" max="120" value="25" />
+          <button class="btn btn--small" id="timer-duration-save">Set</button>
+          <p class="error-msg" id="timer-error" hidden></p>
+        </div>
+      </section>
+
+      <!-- To-Do List -->
+      <section class="widget widget--todo" id="todo-widget" aria-label="To-Do List">
+        <h2 class="widget__title">To-Do</h2>
+        <form class="todo__form" id="todo-form" novalidate>
+          <input type="text" id="todo-input" placeholder="Add a task…" autocomplete="off" />
+          <button type="submit" class="btn btn--primary">Add</button>
+          <p class="error-msg" id="todo-error" hidden></p>
+        </form>
+        <ul class="todo__list" id="todo-list"></ul>
+      </section>
+
+      <!-- Quick Links -->
+      <section class="widget widget--links" id="links-widget" aria-label="Quick Links">
+        <h2 class="widget__title">Quick Links</h2>
+        <form class="links__form" id="links-form" novalidate>
+          <input type="text" id="links-label-input" placeholder="Label" autocomplete="off" />
+          <input type="url" id="links-url-input" placeholder="https://…" autocomplete="off" />
+          <button type="submit" class="btn btn--primary">Add</button>
+          <p class="error-msg" id="links-error" hidden></p>
+        </form>
+        <div class="links__grid" id="links-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
